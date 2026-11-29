@@ -2,193 +2,196 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`
 
 export const stories = [
   {
-    id: "openai-protein",
+    id: "nvidia-nemotron-rtl",
     rank: "01",
-    source: "OpenAI",
-    sourceType: "官方博客",
-    topic: "科研",
-    publishedAt: "2026-11-24T21:00:00+08:00",
-    publishedLabel: "11.24 21:00",
-    title: "GPT‑6 仅靠推理与代码，完成蛋白质结构与序列设计",
+    source: "NVIDIA",
+    sourceType: "官方技术博客",
+    topic: "模型",
+    publishedAt: "2026-07-26T17:45:00-07:00",
+    publishedLabel: "7.26 17:45",
+    title: "NVIDIA 用 Nemotron 3 Ultra 跑通芯片 RTL 设计 Agent",
     summary:
-      "OpenAI 称 GPT‑6 系列可设计新的蛋白质形状与氨基酸序列。内部模型在多数测试任务上匹配或超过专用模型，但完整蛋白质结构预测仍是明显短板。",
+      "NVIDIA 称 ACE-RTL 代理与 Nemotron 3 Ultra 配合后，在 CVDP 九类芯片设计任务上取得 97.1% 平均通过率，并以更少 token 完成迭代。",
     background:
-      "蛋白质设计通常依赖结构预测、序列生成等多套专用模型。流程需要较强领域知识，也难以快速接受自然语言形式的新约束。",
+      "RTL 设计不只是把需求写成 Verilog。工程师还要阅读规格、复用模块、运行仿真、定位失败并反复修正，单轮代码生成很难覆盖真实硬件工作流。",
     content:
-      "OpenAI 表示，GPT‑6 系列在没有调用专用生物模型的情况下，仅通过推理和通用代码工具设计蛋白质结构及序列。与 Onava 合作的实验室测试显示，基于 GPT‑6.2 设计的小蛋白在五个靶点上出现结合证据，重设计的抗体也保留了结合能力。",
+      "ACE-RTL 采用生成、测试、反思的闭环，由生成器、反射器和协调器共同维护调试上下文。NVIDIA 表示，Nemotron 3 Ultra 是 550B 总参数、55B 激活参数的开放权重 MoE 混合 Mamba-Attention 模型，支持 1M token 上下文；固定 Agent 流程后，其 CVDP 平均通过率为 97.1%，每轮平均使用 6,629 token。",
     impact:
-      "这提供了通用模型进入科学工作流的早期信号，但样本仅覆盖有限靶点，不能据此推断其可替代成熟生物模型。论文仍应视为预印本，有效性需要同行评审和更大规模复现。",
-    verification: "官方原文 + 摘要交叉核对；实验结论保留“官方声称”边界",
-    image: asset("assets/news/openai-protein.png"),
-    imageAlt: "OpenAI 蛋白质设计研究配图",
+      "这组结果说明 Agent 编排和工具反馈可能和基础模型同样关键。但 97.1% 来自 NVIDIA 选定的 CVDP 流程与参数，属于供应商自测，不能直接外推到完整芯片设计或生产验证。",
+    verification: "官方文章、论文入口和开源仓库交叉核对；基准成绩保留“NVIDIA 称”边界",
+    image: asset("assets/news/nvidia-nemotron-rtl.webp"),
+    imageAlt: "NVIDIA Nemotron 3 Ultra 芯片 RTL 编码研究配图",
     sourceUrl:
-      "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
-    sourceTitle: "GPT‑6 models demonstrate intrinsic protein-design capabilities",
-  },
-  {
-    id: "openai-shirudo",
-    rank: "02",
-    source: "OpenAI",
-    sourceType: "官方博客",
-    topic: "产品",
-    publishedAt: "2026-11-24T05:20:00+08:00",
-    publishedLabel: "11.24 05:20",
-    title: "OpenAI 与 Cisco 推出开源 Linux 运行时 Shirudo",
-    summary:
-      "Shirudo 面向正在运行的 Linux 系统，在团队逐步部署补丁时提供保护层，目标是缩短系统暴露窗口。",
-    background:
-      "企业修补关键漏洞时，停机成本与兼容性风险往往导致补丁延迟，攻击面因此持续存在。运行时防护与补丁管理需要协同。",
-    content:
-      "OpenAI 与 Cisco 发布开源运行时 Shirudo，用于在 Linux 系统持续运行的情况下保护关键进程，并为团队部署补丁争取时间。它强调与现有修补流程配合，而不是取代补丁。",
-    impact:
-      "该发布把 AI 公司的安全能力延伸到基础设施层。实际价值取决于兼容范围、维护活跃度和真实攻击场景中的独立测试。",
-    verification: "官方 RSS 摘要已核验；性能与覆盖范围未作额外推断",
-    image: asset("assets/news/openai-shirudo.png"),
-    imageAlt: "OpenAI 与 Cisco Shirudo 合作配图",
-    sourceUrl: "https://openai.com/index/introducing-shirudo/",
-    sourceTitle: "OpenAI and Cisco introduce Shirudo",
-  },
-  {
-    id: "google-search",
-    rank: "03",
-    source: "Google",
-    sourceType: "官方博客",
-    topic: "产品",
-    publishedAt: "2026-11-24T01:00:00+08:00",
-    publishedLabel: "11.24 01:00",
-    title: "Google 搜索接入 Wallet 与 Drive，个人智能再扩围",
-    summary:
-      "Google 将 Wallet 和 Drive 纳入 Search 的 Personal Intelligence，并计划打通 Gemini App 与 AI Mode 的个人上下文。",
-    background:
-      "搜索正从通用信息检索转向带有个人上下文的答案生成。Gmail、Calendar 与 Photos 已进入这一体系，更多数据源也放大了隐私边界问题。",
-    content:
-      "用户可选择连接 Google Wallet，让 AI Mode 读取消费记录以梳理财务目标；Drive 则用于结合文档、表格和 PDF 提供个性化回答。Wallet 为只读连接，不能移动或管理资金。Gemini App 与 AI Mode 的上下文互通将在随后几周上线。",
-    impact:
-      "产品竞争力将越来越依赖“上下文质量”，而不仅是模型能力。是否清晰提供授权、撤回与数据隔离，会成为用户信任的关键。",
-    verification: "官方原文、产品状态与隐私限制已交叉核对",
-    image: asset("assets/news/google-search.png"),
-    imageAlt: "Google Search Personal Intelligence 官方配图",
-    sourceUrl:
-      "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-    sourceTitle: "A more tailored Google Search that’s uniquely yours",
-  },
-  {
-    id: "microsoft-copilotforce",
-    rank: "04",
-    source: "Microsoft",
-    sourceType: "官方新闻",
-    topic: "商业",
-    publishedAt: "2026-11-18T02:10:00+08:00",
-    publishedLabel: "11.18 02:10",
-    title: "Microsoft 与 Salesforce 推出 Copilotforce",
-    summary:
-      "双方尝试把可信的客户上下文与可执行操作带入 Microsoft AI 体验，减少企业在 CRM 与办公工具之间切换。",
-    background:
-      "企业数据分散在 CRM、邮件、文档与协作工具中。AI 助手若无法读取统一上下文，就难以稳定完成跨系统任务。",
-    content:
-      "根据 Microsoft 官方新闻，Copilotforce 旨在把 Salesforce 的可信客户上下文和操作能力接入 Microsoft AI 体验，使销售与服务团队能在既有工作流中调用客户信息并推进任务。",
-    impact:
-      "这反映企业 AI 的竞争点正从单点助手转向跨 SaaS 的数据与动作编排。实际体验仍需观察权限模型、部署成本和双方产品边界。",
-    verification: "官方标题与导语已核验；未采用无法回链的二手功能描述",
-    image: asset("assets/news/microsoft-copilotforce.png"),
-    imageAlt: "Microsoft 与 Salesforce Copilotforce 官方配图",
-    sourceUrl:
-      "https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/",
+      "https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-leads-open-models-on-accuracy-and-efficiency-in-agentic-rtl-coding/",
     sourceTitle:
-      "Microsoft and Salesforce Announce Copilotforce, Bringing Trusted Customer Context and Action into Microsoft AI Experiences",
+      "NVIDIA Nemotron 3 Ultra Leads Open Models on Accuracy and Efficiency in Agentic RTL Coding",
   },
   {
-    id: "google-tools",
+    id: "nvidia-semiconductor",
+    rank: "02",
+    source: "NVIDIA",
+    sourceType: "官方技术博客",
+    topic: "科研",
+    publishedAt: "2026-07-26T17:45:00-07:00",
+    publishedLabel: "7.26 17:45",
+    title: "Applied Materials 与 NVIDIA 把芯片材料研发搬进数字主线",
+    summary:
+      "双方把原子级材料模拟、工艺开发和晶圆厂数字孪生连成一条 GPU 加速流程，试图压缩先进芯片从材料发现到量产的迭代时间。",
+    background:
+      "AI 算力增长推高了芯片性能与能耗目标，但材料、工艺和制造环节仍依赖大量物理实验。越靠近原子尺度，试错成本越高，传统 CPU 模拟也难以频繁探索参数空间。",
+    content:
+      "双方将 Applied Materials 的 Ginestra、ACE+ 等平台与 NVIDIA CUDA-X、PhysicsNeMo 和 Omniverse 结合。官方称 cuDSS 可带来最高 10 倍加速，cuEST 把部分原本需要 64 个 CPU 核心运行五天的 DFT 计算压缩到单张 B200 上约两小时，ACE+ 形貌模拟最高提速 35 倍。",
+    impact:
+      "如果这些加速能在真实产线复现，半导体研发会从少量物理试验转向更大规模的虚拟筛选。当前结果由合作方提供，实际良率、精度与部署成本仍需独立生产验证。",
+    verification: "官方原文与配图说明已核验；速度数据均标明为合作方口径",
+    image: asset("assets/news/nvidia-semiconductor.webp"),
+    imageAlt: "Applied Materials 与 NVIDIA 芯片材料数字研发布局图",
+    sourceUrl:
+      "https://developer.nvidia.com/blog/advancing-semiconductor-innovation-across-materials-engineering-and-manufacturing/",
+    sourceTitle:
+      "Advancing Semiconductor Innovation Across Materials Engineering and Manufacturing",
+  },
+  {
+    id: "nvidia-ising",
+    rank: "03",
+    source: "NVIDIA",
+    sourceType: "官方技术博客",
+    topic: "科研",
+    publishedAt: "2026-07-27T09:00:00-07:00",
+    publishedLabel: "7.27 09:00",
+    title: "Ising Calibration 1.5 让量子计算机自动读取校准诊断",
+    summary:
+      "NVIDIA 发布 31B 开源视觉语言模型 Ising Calibration 1.5，能读取量子处理器的实验图表并建议下一步校准操作，同时提供可在单 GPU 运行的 NVFP4 版本。",
+    background:
+      "量子处理器需要持续校准。不同量子比特技术会产生形态各异的诊断图和实验数据，人工判读耗时，也依赖资深工程师经验。",
+    content:
+      "Ising Calibration 1.5 面向超导量子比特、量子点、离子阱、中性原子等多种硬件。NVIDIA 称，在 QCalEval 基准上，新模型在提供相关实验示例时比上一代提升 86.68%，并优于同尺寸开放模型；BF16 模型缩小 11.4%，NVFP4 版本可部署在单 GPU 或 DGX Spark。",
+    impact:
+      "这是通用视觉模型进入实验室控制回路的一个明确信号。量子校准仍高度依赖设备与实验分布，NVIDIA 自建的 QCalEval 成绩不能替代多实验室现场测试。",
+    verification: "官方文章、模型卡入口与 QCalEval 基准说明已核验；性能为公司自测",
+    image: asset("assets/news/nvidia-ising.webp"),
+    imageAlt: "NVIDIA Ising 量子计算机自动校准模型配图",
+    sourceUrl:
+      "https://developer.nvidia.com/blog/nvidia-ising-enables-fully-automated-quantum-computer-calibration-with-enhanced-in-context-learning/",
+    sourceTitle:
+      "NVIDIA Ising Enables Fully Automated Quantum Computer Calibration with Enhanced In-Context Learning",
+  },
+  {
+    id: "nvidia-nooa",
+    rank: "04",
+    source: "NVIDIA",
+    sourceType: "官方技术博客",
+    topic: "模型",
+    publishedAt: "2026-07-27T02:00:00-07:00",
+    publishedLabel: "7.27 02:00",
+    title: "NVIDIA 开源 NOOA：把 Agent 写成一个 Python 对象",
+    summary:
+      "NOOA 研究预览把工具、状态、记忆和模型调用收进单一 Python 类，试图用普通软件工程方法提升 Agent 的可测试性与可复现性。",
+    background:
+      "Agent 系统通常由提示词、工具 schema、回调和 workflow 拼装而成，组件分散后难以版本化、审查和定位失败，也很难判断性能提升究竟来自模型还是脚手架。",
+    content:
+      "NOOA 提出类型化输入输出、引用传递、代码即动作、可编程循环、显式对象状态和模型可调用 harness API 六项设计。NVIDIA 在同一模型下报告了明显差异，例如 SWE-bench Verified 达到 82.2%，ARC-AGI-3 在 GPT-5.6-sol 上达到 85.1% 平均 RHAE，并称每局成本低于 20 美元。",
+    impact:
+      "NOOA 把 Agent harness 拉回可审计的软件工程范畴，这比再叠一层提示词更可维护。当前仍是研究预览，成绩依赖特定基准、工具权限和沙箱配置，跨企业任务的外推能力有限。",
+    verification: "官方研究预览、代码与基准入口已核验；性能为 NVIDIA 实验室口径",
+    image: asset("assets/news/nvidia-nooa.webp"),
+    imageAlt: "NVIDIA NOOA Agent 研究预览配图",
+    sourceUrl:
+      "https://developer.nvidia.com/blog/six-agent-harness-capabilities-for-higher-model-performance/",
+    sourceTitle: "Six Agent Harness Capabilities for Higher Model Performance",
+  },
+  {
+    id: "google-eu-ai-act",
     rank: "05",
     source: "Google",
     sourceType: "官方博客",
-    topic: "模型",
-    publishedAt: "2026-11-20T02:00:00+08:00",
-    publishedLabel: "11.20 02:00",
-    title: "Gemini API 上线 Tool Retrieval，按需加载工具参数",
+    topic: "政策",
+    publishedAt: "2026-07-24T14:00:00+00:00",
+    publishedLabel: "7.24 14:00",
+    title: "Google 签署 EU AI Act 生成内容透明度准则",
     summary:
-      "Agent 不再需要在每次请求中携带全部工具参数。Gemini API 让模型按任务检索并加载所需 schema，以减少输入 token 和误选。",
+      "Google 承诺遵守欧盟针对 AI 生成内容透明度的新准则，并继续推进 C2PA、SynthID 与跨平台水印互操作。",
     background:
-      "当 Agent 接入几十甚至上百个工具时，完整参数定义会显著占用上下文，增加延迟与成本，也会干扰工具选择。",
+      "生成式 AI 让内容来源更难判断。监管机构希望平台明确标识合成内容，但标签标准、元数据格式和用户呈现方式仍处于快速演进阶段。",
     content:
-      "开发者可在请求中加入 tool_search，并通过 defer_loading 暂缓加载部分工具 schema。模型仍能看到工具名称与描述，真正需要时再请求完整参数；检索、加载和函数调用可在一个请求内完成。",
+      "Google 表示，此次签署延续其 2025 年对 GPAI 行为准则的承诺，也与 C2PA 内容凭证和 SynthID 水印工作一致。公司称已与 Apple、ElevenLabs、Kakao、NVIDIA 和 OpenAI 合作推动互操作水印，同时警告过多重叠标签可能增加监管复杂度并让用户更难理解。",
     impact:
-      "Tool Retrieval 把“工具目录管理”变成模型运行时的一部分，为大型企业 Agent 提供了更可扩展的接口。效果仍取决于工具描述的清晰度与服务端可靠性。",
-    verification: "官方原文与示例代码已核验",
-    image: asset("assets/news/google-tools.png"),
-    imageAlt: "Gemini API Tool Retrieval 官方配图",
+      "内容溯源正从产品功能变成合规基础设施。真正的检验点不是公司是否签署，而是水印能否跨编辑、转码和平台传播后继续可靠识别。",
+    verification: "欧盟准则背景与 Google 官方签署文章已核对；批评意见保留为 Google 立场",
+    image: asset("assets/news/google-eu-ai-act.jpg"),
+    imageAlt: "Google 签署 EU AI Act 透明度准则官方配图",
     sourceUrl:
-      "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
-    sourceTitle: "Introducing Tool Retrieval in the Gemini API",
+      "https://blog.google/company-news/outreach-and-initiatives/public-policy/eu-ai-act-transparency-code-of-practice/",
+    sourceTitle: "Google signs EU AI Act Transparency Code of Practice",
   },
   {
-    id: "gemini-android",
+    id: "google-noaa",
     rank: "06",
     source: "Google",
     sourceType: "官方博客",
-    topic: "产品",
-    publishedAt: "2026-11-19T01:00:00+08:00",
-    publishedLabel: "11.19 01:00",
-    title: "Gemini App 下探低内存 Android 设备",
+    topic: "科研",
+    publishedAt: "2026-07-27T17:00:00+00:00",
+    publishedLabel: "7.27 17:00",
+    title: "NOAA 把业务级天气预报超算迁上 Google Cloud",
     summary:
-      "Google 重新设计 Gemini App，使其可在 Android Go edition 等低内存设备运行，覆盖更多入门级手机用户。",
+      "NOAA 选择 Google Cloud 作为 WCOSS 天气预报与气候超算系统的主要高性能计算提供方，成为大型气象中心把业务级数值预报迁入公有云的最新案例。",
     background:
-      "大量用户的日常设备内存有限，此前只能使用基础语音命令。生成式 AI 的普惠程度因此受硬件门槛限制。",
+      "全球天气模拟需要持续运行大规模数值模型，对算力、网络和可靠性要求极高。传统业务系统多部署在专用超算上，迁移到公有云意味着架构和采购方式同时变化。",
     content:
-      "Google 表示，符合条件的 Android Go edition 设备现在可使用 Gemini App。核心体验针对低内存硬件重新设计，支持 45 种以上语言的 Gemini Live、摄像头识别与翻译，以及 Nano Banana 图像生成。",
+      "NOAA 将在 Google Cloud 的 H4D 虚拟机上运行 Weather and Climate Operational Supercomputing System。Google 称，这一迁移可提供更大规模、更快模型迭代和 AI 能力，用于运行全球大气模拟并加快预警生成。",
     impact:
-      "移动 AI 的用户增量将更多来自新兴市场和入门设备。低内存优化、网络成本与本地化能力将决定体验是否真正可用。",
-    verification: "官方原文与设备范围已核验",
-    image: asset("assets/news/gemini-android.webp"),
-    imageAlt: "Gemini App Android 低内存设备官方配图",
+      "公共部门核心科研负载进入公有云，会推动云厂商争夺高性能计算基础设施市场。天气业务容错要求高，后续更值得关注的是可用性、数据主权和长期成本。",
+    verification: "Google 官方文章与 NOAA 合作背景已核验；运行效果尚未披露独立评估",
+    image: asset("assets/news/google-noaa-weather.jpg"),
+    imageAlt: "NOAA 与 Google Cloud 天气预报超算合作配图",
     sourceUrl:
-      "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-    sourceTitle: "The Gemini app is now available on lower-memory Android devices.",
+      "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/noaa-google-cloud-weather-forecasting/",
+    sourceTitle: "NOAA and Google Cloud collaborate to advance weather forecasting",
   },
   {
-    id: "anthropic-ipo",
+    id: "anthropic-open-weights",
     rank: "07",
+    source: "Anthropic",
+    sourceType: "官方声明",
+    topic: "政策",
+    publishedAt: "2026-07-27",
+    publishedLabel: "7.27",
+    title: "Anthropic 明确反对一刀切封禁开放权重模型",
+    summary:
+      "面对开放权重政策争议，Dario Amodei 表示 Anthropic 从未主张封禁这一类模型，并提出芯片管制、反蒸馏与强制安全测试三项替代措施。",
+    background:
+      "开放权重模型能降低部署成本、增强竞争和用户控制，但权重发布后难以撤回，也可能削弱滥用防护。围绕中国开放模型与美国企业使用的政策讨论因此迅速升温。",
+    content:
+      "Amodei 将风险拆为两类：前沿能力落入威权政府之手，以及高能力模型被用于网络、生物攻击或出现对齐问题。他支持限制先进芯片与制造设备、打击工业规模蒸馏，并要求所有足够高能力的模型在发布前接受强制安全测试，而不是按开放或闭源身份一概封禁。",
+    impact:
+      "这份声明把争论从“开源还是闭源”转向能力门槛、供应链和测试制度。它仍是公司立场而非监管结论，三项措施如何定义阈值、执法和跨境协作尚无答案。",
+    verification: "Anthropic 官方声明原文与发布时间已核验；政策主张明确标注为作者立场",
+    image: asset("assets/news/anthropic-open-weights.png"),
+    imageAlt: "Anthropic 开放权重模型政策声明配图",
+    sourceUrl: "https://www.anthropic.com/news/position-open-weights-models",
+    sourceTitle: "Our position on open-weights models",
+  },
+  {
+    id: "anthropic-cognizant",
+    rank: "08",
     source: "Anthropic",
     sourceType: "官方公告",
     topic: "商业",
-    publishedAt: "2026-11-18T00:00:00+08:00",
-    publishedLabel: "11.18",
-    title: "Anthropic 以每股 83 美元推进 IPO",
+    publishedAt: "2026-07-27",
+    publishedLabel: "7.27",
+    title: "Cognizant 扩大与 Anthropic 合作，Claude 进入企业交付平台",
     summary:
-      "Anthropic 公布首次公开募股定价：9.8 亿股 A 类普通股，预计以 ANT 为代码在纳斯达克交易。",
+      "Cognizant 将成为 Claude Partner Network 的 Global Premier Partner，把 Claude 与 Claude Code 嵌入工程和 IT 运营平台，并扩大认证人员规模。",
     background:
-      "前沿模型研发与算力投入持续攀升，AI 实验室正在进入更公开的资本市场，也面临更严格的治理与财务披露。",
+      "大型企业采用 AI 时，模型能力只是起点。行业知识、遗留系统、权限与合规约束往往决定项目能否从演示走向生产，系统集成商因此成为关键渠道。",
     content:
-      "Anthropic 公告称，IPO 定价为每股 83 美元，发行 9.8 亿股 A 类普通股；股份预计于 2026 年 11 月 19 日开始在纳斯达克交易，代码为 ANT。承销商另有 30 天选择权，可追加购买最多 1.47 亿股。",
+      "Anthropic 称，Cognizant 已有 3 万多名员工完成 Claude 培训，并把 Claude 接入 Flowsource、Neuro AI Engineering 和 Neuro IT Ops。Cognizant 给出的部署案例包括合同审阅时间最高缩短 40%、提取准确率超过 88%，以及部分核保人员每周节省约 8 小时。",
     impact:
-      "上市将提高资本获取能力，也会把模型安全承诺、算力支出和商业增长放到更公开的审视之下。公告不构成投资建议。",
-    verification: "官方公告与发布时间已核验；数字保持原文口径",
-    image: asset("assets/news/anthropic-ipo.jpg"),
-    imageAlt: "Anthropic 官方新闻配图",
-    sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
-    sourceTitle: "Anthropic prices initial public offering",
-  },
-  {
-    id: "anthropic-models",
-    rank: "08",
-    source: "Anthropic",
-    sourceType: "官方博客",
-    topic: "模型",
-    publishedAt: "2026-11-09T12:00:00+08:00",
-    publishedLabel: "11.9",
-    title: "Claude Fable 5.2 与 Mythos 5.2 推向高难技术任务",
-    summary:
-      "两款模型共享底层能力，Fable 面向所有用户并提供更强生物与网络安全防护，Mythos 则通过验证项目开放。",
-    background:
-      "AI 编程与科研 Agent 正从短任务走向长时间、高复杂度的技术工作。能力提升同时放大了滥用与失控风险。",
-    content:
-      "Anthropic 称新模型在编程、推理、视觉和长时任务上有所提升，生成速度较上一代最高快 30%。两者使用同一底层模型，Fable 内置网络与生物安全防护，Mythos 面向通过验证的安全与生命科学研究。标准价格为每百万输入 token 8 美元、输出 token 40 美元。",
-    impact:
-      "模型公司正尝试用“同一能力、不同准入”平衡产品覆盖与高风险能力管控。基准表现与安全评估仍需结合第三方复测判断。",
-    verification: "官方 Model Card 页面、价格与可用范围已核验",
-    image: asset("assets/news/anthropic-models.jpg"),
-    imageAlt: "Anthropic Claude Fable 与 Mythos 官方配图",
-    sourceUrl: "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-    sourceTitle: "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "企业 AI 竞争正在向交付能力和行业模板下沉。上述收益来自项目部署方自述，尚缺统一审计口径；合作真正考验的是权限隔离、模型更新和长期运维成本。",
+    verification: "Anthropic 官方公告与文中合作方引述已核验；效率数字未独立审计",
+    image: asset("assets/news/anthropic-cognizant.jpg"),
+    imageAlt: "Anthropic 与 Cognizant 扩大企业 AI 合作配图",
+    sourceUrl: "https://www.anthropic.com/news/cognizant-anthropic",
+    sourceTitle: "Expanding our partnership with Cognizant",
   },
 ];

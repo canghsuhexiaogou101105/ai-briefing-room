@@ -44,15 +44,18 @@ test("filters, opens details and saves stories", async ({ page }) => {
   await page.goto("./");
 
   await page.getByRole("button", { name: "科研", exact: true }).click();
-  await expect(page.locator(".story-card")).toHaveCount(1);
-  await expect(page.locator("#result-copy")).toHaveText("显示 1 条情报");
+  await expect(page.locator(".story-card")).toHaveCount(3);
+  await expect(page.locator("#result-copy")).toHaveText("显示 3 条情报");
+
+  await page.getByRole("button", { name: "政策", exact: true }).click();
+  await expect(page.locator(".story-card")).toHaveCount(2);
 
   await page.getByRole("button", { name: "重置筛选" }).first().click();
   await expect(page.locator(".story-card")).toHaveCount(8);
 
   await page.locator("[data-open-story]").first().click();
   await expect(page.locator("#story-dialog")).toBeVisible();
-  await expect(page.locator("#story-dialog h2")).toContainText("GPT‑6");
+  await expect(page.locator("#story-dialog h2")).toContainText("Nemotron 3 Ultra");
   await page.keyboard.press("Escape");
   await expect(page.locator("#story-dialog")).not.toBeVisible();
 

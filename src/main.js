@@ -169,13 +169,13 @@ function openStory(storyId) {
 
   dialogContent.innerHTML = `
     <div class="dialog-hero">
-      <img src="${story.image}" alt="${story.imageAlt}" />
+      <img src="${story.image}" alt="${story.imageAlt}" loading="lazy" />
       <div class="dialog-hero__shade"></div>
       <div class="dialog-hero__content">
         <div class="dialog-meta">
           <span>${story.source}</span>
           <span>${story.topic}</span>
-          <time datetime="${story.publishedAt}">${story.publishedLabel} 北京时间</time>
+          <time datetime="${story.publishedAt}">${story.publishedLabel} 原站时间</time>
         </div>
         <h2>${story.title}</h2>
         <p>${story.summary}</p>
@@ -192,8 +192,8 @@ function openStory(storyId) {
       <div class="dialog-sections">
         <section>
           <span>01 / 时间</span>
-          <h3>${story.publishedLabel}，北京时间</h3>
-          <p>信息发布时间以发布方页面所展示的时间为准；跨时区内容已统一换算。</p>
+          <h3>${story.publishedLabel}，原站时间</h3>
+          <p>信息发布时间以发布方页面所展示的日期与时间为准；不同信源保留各自时区，不强行合并为同一时区。</p>
         </section>
         <section>
           <span>02 / 背景</span>
