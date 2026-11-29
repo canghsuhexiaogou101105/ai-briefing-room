@@ -2,8 +2,14 @@ import { expect, test } from "@playwright/test";
 
 test("renders verified stories without layout overflow", async ({ page }) => {
   const errors = [];
+  const failedResponses = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
+  });
+  page.on("response", (response) => {
+    if (response.status() >= 400) {
+      failedResponses.push(`${response.status()} ${response.url()}`);
+    }
   });
 
   await page.goto("/");
@@ -15,6 +21,11 @@ test("renders verified stories without layout overflow", async ({ page }) => {
     pageWidth: document.documentElement.scrollWidth,
     heroHeight: document.querySelector(".hero").getBoundingClientRect().height,
     heroImageWidth: document.querySelector(".hero__visual img").getBoundingClientRect().width,
+    images: [...document.images].map((image) => ({
+      complete: image.complete,
+      naturalWidth: image.naturalWidth,
+      src: image.currentSrc,
+    })),
     cardWidths: [...document.querySelectorAll(".story-card")].map(
       (card) => card.getBoundingClientRect().width,
     ),
@@ -23,8 +34,10 @@ test("renders verified stories without layout overflow", async ({ page }) => {
   expect(layout.pageWidth).toBeLessThanOrEqual(layout.viewportWidth);
   expect(layout.heroHeight).toBeGreaterThan(400);
   expect(layout.heroImageWidth).toBeGreaterThan(260);
+  expect(layout.images.every((image) => image.complete && image.naturalWidth > 0)).toBe(true);
   expect(layout.cardWidths.every((width) => width > 250)).toBe(true);
   expect(errors).toEqual([]);
+  expect(failedResponses).toEqual([]);
 });
 
 test("filters, opens details and saves stories", async ({ page }) => {
