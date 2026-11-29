@@ -12,7 +12,7 @@ test("renders verified stories without layout overflow", async ({ page }) => {
     }
   });
 
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator(".story-card")).toHaveCount(8);
   await expect(page.locator(".hero__visual img")).toHaveJSProperty("complete", true);
 
@@ -41,7 +41,7 @@ test("renders verified stories without layout overflow", async ({ page }) => {
 });
 
 test("filters, opens details and saves stories", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
 
   await page.getByRole("button", { name: "科研", exact: true }).click();
   await expect(page.locator(".story-card")).toHaveCount(1);
@@ -64,7 +64,7 @@ test("filters, opens details and saves stories", async ({ page }) => {
 
 test("mobile viewport keeps controls and dialog usable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("./");
   const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(pageWidth).toBeLessThanOrEqual(390);
 
@@ -83,7 +83,7 @@ test("intermediate breakpoints do not create horizontal overflow", async ({ page
     { width: 430, height: 900 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto("/");
+    await page.goto("./");
     const widths = await page.evaluate(() => ({
       viewport: window.innerWidth,
       page: document.documentElement.scrollWidth,
